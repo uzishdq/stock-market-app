@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📈 Stock Market App
 
-## Getting Started
+> ⚠️ **Catatan Penting:**  
+> Aplikasi ini masih dalam tahap pengembangan.  
+> Beberapa fitur seperti integrasi **Gemini AI** dan **Inngest queue event** belum sepenuhnya berjalan stabil.  
+> Harap gunakan hanya untuk keperluan testing atau pengembangan awal.
 
-First, run the development server:
+---
+
+## 🚀 Overview
+
+**Stock Market App** adalah aplikasi web yang membantu pengguna memantau pasar saham, mendapatkan rekomendasi saham, dan menerima notifikasi personal melalui email.  
+Aplikasi ini dibangun menggunakan **Next.js 15** dengan arsitektur modern berbasis server actions, queue processing, dan AI integration.
+
+---
+
+## 🧠 Fitur Utama
+
+- 📊 **Stock Market Widget** – Menampilkan data pasar saham langsung dari **TradingView**.
+- 🤖 **AI Stock Recommendation** – Menggunakan **Gemini AI** untuk memberikan insight & rekomendasi saham.
+- 📬 **Email Notification** – Mengirimkan email personal (misal rekomendasi saham atau ucapan selamat datang) melalui **Nodemailer**.
+- 🔐 **Authentication System** – Login & register aman menggunakan **Better Auth**.
+- 🧩 **Queue & Automation** – Menggunakan **Inngest** untuk menangani event seperti pengiriman email otomatis.
+- 🧾 **Database Management** – Menggunakan **Mongoose (MongoDB)** untuk penyimpanan data user dan preferensi investasi.
+- 🎨 **UI Modern & Modular** – Dibangun dengan **ShadCN UI** + **React Hook Form** untuk UX yang elegan dan terstruktur.
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer             | Teknologi                                     |
+| ----------------- | --------------------------------------------- |
+| **Frontend**      | Next.js 15, React 19, ShadCN UI, Tailwind CSS |
+| **Auth**          | Better Auth                                   |
+| **Database**      | MongoDB + Mongoose                            |
+| **AI**            | Google Gemini API (via Inngest `step.ai`)     |
+| **Email**         | Nodemailer (SMTP / App Password / Gmail)      |
+| **Queue & Cron**  | Inngest                                       |
+| **Form Handling** | React Hook Form + Zod                         |
+
+---
+
+## ⚙️ Instalasi & Setup
+
+### Setup .env
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# .env
+NODE_ENV = 'development'
+NEXT_PUBLIC_URL = https://localhost:3000
+DATABASE_URL = "mongodb+srv://..."
+
+BETTER_AUTH_SECRET = "your_auth_secret"
+
+GEMINI_API_KEY = "your_gemini_api_key"
+
+NODEMAILER_EMAIL = "youremail@gmail.com"
+NODEMAILER_PASSWORD = "your_app_password"
+
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Clone Repository
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+git clone https://github.com/yourusername/stock-market-app.git
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+cd stock-market-app
 
-## Learn More
+npm install
 
-To learn more about Next.js, take a look at the following resources:
+npm run dev
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
