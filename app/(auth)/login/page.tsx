@@ -3,9 +3,11 @@
 import FooterLink from "@/components/forms/footerLink";
 import InputField from "@/components/forms/inputField";
 import { Button } from "@/components/ui/button";
+import { signInWithEmail } from "@/lib/actions/auth-action";
 import { useRouter } from "next/navigation";
 import React from "react";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 
 function Login() {
   const router = useRouter();
@@ -24,10 +26,13 @@ function Login() {
 
   const onSubmit = async (data: SignInFormData) => {
     try {
-
-      console.log(data);
-    } catch (error) {
-      console.log(error);
+      const result = await signInWithEmail(data);
+      if (result.success) router.push("/");
+    } catch (e) {
+      console.error(e);
+      toast.error("Sign in failed", {
+        description: e instanceof Error ? e.message : "Failed to sign in.",
+      });
     }
   };
 
@@ -38,7 +43,7 @@ function Login() {
         <InputField
           name="email"
           label="Email"
-          placeholder="contact@jsmastery.com"
+          placeholder="contact@test.com"
           type="email"
           register={register}
           error={errors.email}
